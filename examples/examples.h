@@ -45,6 +45,8 @@ extern "C" {
 #define EXAMPLE_HEIGHT (480)
 #endif
 
+extern int bx1, by1;
+
 /* hello.c */
 void example_hello(void);
 

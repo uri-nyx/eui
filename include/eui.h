@@ -52,23 +52,13 @@ extern "C" {
  */
 
 /* element alignment */
-enum {
-	EUI_ALIGN_START,
-	EUI_ALIGN_MIDDLE,
-	EUI_ALIGN_END
-};
+enum { EUI_ALIGN_START, EUI_ALIGN_MIDDLE, EUI_ALIGN_END };
 
 /* true/false */
-enum {
-	EUI_FALSE,
-	EUI_TRUE
-};
+enum { EUI_FALSE, EUI_TRUE };
 
 /* font */
-enum {
-	EUI_FONT_8X8,
-	EUI_FONT_8X14
-};
+enum { EUI_FONT_8X8, EUI_FONT_8X14, EUI_FONT_HW };
 
 /*
  *

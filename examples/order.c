@@ -30,10 +30,12 @@ SOFTWARE.
 
 #include "eui.h"
 
+#define SCALE 1
+
 static void box(int x, int y, int z)
 {
 	/* create child frame with 8 pixels of padding on each side */
-	eui_frame_push(x, y, 176, 48);
+	eui_frame_push(x, y, 176 / SCALE, 48 / SCALE);
 
 	/* set z */
 	eui_frame_z_offset(z);
@@ -42,16 +44,17 @@ static void box(int x, int y, int z)
 	eui_frame_align_set(EUI_ALIGN_START, EUI_ALIGN_START);
 
 	/* draw 192x64 box and draw a 2px border */
-	eui_draw_box(-8, -8, 192, 64, 0x0F);
-	eui_draw_box_border(-8, -8, 192, 64, 2, 0x02);
+	eui_draw_box(-8/SCALE, -8/SCALE, 192/SCALE, 64/SCALE, 0x0F);
+	eui_draw_box_border(-8/SCALE, -8/SCALE, 192/SCALE, 64/SCALE, 1, 0x02);
 
 	/* draw a string with the default 8x8 font */
-	eui_draw_text(0, 0, 0x00, "Hello, world!");
+	eui_draw_textf(0, 0, 0x00, "Hello, world!\nI'm at %d, %d", x, y);
 
 	/* destroy child frame */
 	eui_frame_pop();
 }
 
+int bx1 = 0, by1 = 0;
 void example_order(void)
 {
 	/* clear screen */
@@ -61,8 +64,10 @@ void example_order(void)
 	eui_frame_align_set(EUI_ALIGN_MIDDLE, EUI_ALIGN_MIDDLE);
 
 	/* first box */
-	box(0, 0, 2);
+	box(bx1, by1, 2);
+
+	eui_draw_textf(0, 100, 0x00, "Moving box at %d, %d", bx1, by1);
 
 	/* second box */
-	box(48, 32, 0);
+	box(48/SCALE, 32/SCALE, 0);
 }
